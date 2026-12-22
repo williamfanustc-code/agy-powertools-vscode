@@ -9,10 +9,10 @@ case "$(uname -s)" in
   *) agy_embedded="${ANTIGRAVITY_USER_DATA_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/Antigravity}/bin/agy-node" ;;
 esac
 if command -v node >/dev/null 2>&1; then
-  if [ "$(node -p "Number(process.versions.node.split('.')[0])>22||(Number(process.versions.node.split('.')[0])===22&&Number(process.versions.node.split('.')[1])>=13)" 2>/dev/null)" = true ]; then agy_runtime=$(command -v node); fi
+  if [ "$(node -p "Number(process.versions.node.split('.')[0])>20||(Number(process.versions.node.split('.')[0])===20&&Number(process.versions.node.split('.')[1])>=18)" 2>/dev/null)" = true ]; then agy_runtime=$(command -v node); fi
 fi
 if [ -z "$agy_runtime" ] && [ -x "$agy_embedded" ]; then
-  if [ "$("$agy_embedded" -p "Number(process.versions.node.split('.')[0])>22||(Number(process.versions.node.split('.')[0])===22&&Number(process.versions.node.split('.')[1])>=13)" 2>/dev/null)" = true ]; then agy_runtime=$agy_embedded; fi
+  if [ "$("$agy_embedded" -p "Number(process.versions.node.split('.')[0])>20||(Number(process.versions.node.split('.')[0])===20&&Number(process.versions.node.split('.')[1])>=18)" 2>/dev/null)" = true ]; then agy_runtime=$agy_embedded; fi
 fi
-if [ -z "$agy_runtime" ]; then printf '%s\n' 'Install Node.js 22.13 or later, or start Antigravity first.' >&2; exit 1; fi
+if [ -z "$agy_runtime" ]; then printf '%s\n' 'Install Node.js 20.18 or later, or start Antigravity first.' >&2; exit 1; fi
 exec "$agy_runtime" "$agy_root/scripts/$agy_mode.mjs" "$@"

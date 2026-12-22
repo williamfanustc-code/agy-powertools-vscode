@@ -1,28 +1,60 @@
 <div align="center">
   <img src="assets/logo.svg" width="72" height="72" alt="Agy Powertools Logo" />
-  <h1>Agy Powertools</h1>
-  <p><strong>Antigravity 2.0 本地增强插件</strong></p>
-  <p>13 种界面语言、上下文与用量统计、多账号切换、额度估算、免 TUN 代理、多设备同步、SSH 与 WSL2 支持、第三方模型子代理</p>
+  <h1>Agy Powertools (VS Code / Qoder / Cursor 扩展适配版)</h1>
+  <p><strong>基于 <a href="https://github.com/WhiteBr1ck/agy-powertools">WhiteBr1ck/agy-powertools</a> (v2.20.16) 的 VS Code 系 IDE 零侵入增强插件</strong></p>
+  <p>适配 QoderCN / Qoder / VS Code / Cursor / Windsurf / VSCodium 官方 <code>google.google-antigravity</code> 扩展，同时完全兼容独立桌面版</p>
   <!-- plugin-badges:start -->
   <p>
-    <a href="https://github.com/WhiteBr1ck/agy-powertools/releases"><img src="https://img.shields.io/github/v/release/WhiteBr1ck/agy-powertools?label=Release&color=2563eb" height="20" alt="Release" /></a>
-    <a href="https://github.com/WhiteBr1ck/agy-powertools/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/WhiteBr1ck/agy-powertools/ci.yml?label=CI" height="20" alt="CI" /></a>
-    <a href="LICENSE"><img src="https://img.shields.io/github/license/WhiteBr1ck/agy-powertools?label=License&color=16a34a" height="20" alt="MIT License" /></a>
-    <img src="https://img.shields.io/badge/Antigravity-2.33--2.42%2B-0f172a" height="20" alt="Antigravity 2.33-2.42+" />
-    <img src="https://img.shields.io/badge/Node.js-%3E%3D22.13-339933" height="20" alt="Node.js >= 22.13" />
+    <a href="https://github.com/WhiteBr1ck/agy-powertools/releases"><img src="https://img.shields.io/badge/Upstream-v2.20.16-2563eb" height="20" alt="Upstream v2.20.16" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a" height="20" alt="MIT License" /></a>
+    <img src="https://img.shields.io/badge/IDE-VS%20Code%20%7C%20Qoder%20%7C%20Cursor%20%7C%20Windsurf-0f172a" height="20" alt="Supported IDEs" />
+    <img src="https://img.shields.io/badge/Node.js-%3E%3D20.18-339933" height="20" alt="Node.js >= 20.18" />
     <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20WSL2-475569" height="20" alt="Platform" />
   </p>
   <!-- plugin-badges:end -->
-  <p><strong>简体中文</strong> | <a href="docs/README_ZH_TW.md">繁體中文</a> | <a href="README_EN.md">English</a> | <a href="docs/README_FR.md">Français</a> | <a href="docs/README_JA.md">日本語</a> | <a href="docs/README_KO.md">한국어</a> | <a href="docs/README_DE.md">Deutsch</a> | <a href="docs/README_ES.md">Español</a> | <a href="docs/README_RU.md">Русский</a> | <a href="docs/README_VI.md">Tiếng Việt</a> | <a href="docs/README_PT_BR.md">Português (BR)</a> | <a href="docs/README_TR.md">Türkçe</a> | <a href="docs/README_TH.md">ไทย</a></p>
   <p>
+    <a href="#vs-code-扩展适配版快速上手">快速安装</a> |
+    <a href="README_VSCODE.md">完整适配指南 (README_VSCODE.md)</a> |
     <a href="#界面预览">界面预览</a> |
     <a href="#主要功能">主要功能</a> |
-    <a href="#稳定版与测试版">稳定版与测试版</a> |
-    <a href="#安装与卸载">安装与卸载</a> |
-    <a href="#配置说明">配置说明</a> |
-    <a href="#更新日志">更新日志</a>
+    <a href="#配置说明">配置说明</a>
   </p>
 </div>
+
+---
+
+## VS Code 扩展适配版快速上手
+
+> 本项目为 [WhiteBr1ck/agy-powertools](https://github.com/WhiteBr1ck/agy-powertools) 的 VS Code 扩展适配维护版。**零侵入**官方 `google.google-antigravity` 扩展目录，通过标准 `agy` 插件 + 零 Token 开销 MCP 保活入口自动拉起，完整支持官方扩展升级不失效。
+
+### 相比上游独立桌面版新增的适配能力
+- **零 Token 开销自动拉起**：内置轻量 MCP Stdio 保活宿主（`scripts/vscode-mcp-host.mjs`，`tools/list` 返回 `[]`，0 上下文 Token 开销），随 `agy --hub` 自动启停，并在修改设置或异常退出后自动自愈。
+- **多 IDE CDP 自动发现与存活回退**：自动识别 `QoderCN`、`Qoder`、`Code`、`Code - Insiders`、`Cursor`、`Windsurf`、`VSCodium` 与原生 `Antigravity` 的 `DevToolsActivePort`；在 Linux 下当短命单实例覆写 `DevToolsActivePort` 时，自动回退探测存活主进程的真实 CDP 端口。
+- **OOPIF iframe 安全挂载**：精准匹配 Antigravity 主会话 iframe，自动排除 `/artifact`、`/terminal`、`/diff` 等无关面板。
+- **兼容 Node.js 20.18+**：在系统默认 `node` 较旧时自动锁定高版本 Node 路径并按需启用 `--experimental-websocket`。
+- **VS Code 宿主保护**：禁用独立桌面版的快捷方式改写与冷启动重启循环，避免误操作宿主 IDE。
+
+### 一键安装
+
+**前置要求**：Node.js `>= 20.18`（推荐 `>= 22.13`），宿主 IDE 已安装 `google.google-antigravity` 扩展。
+
+```bash
+git clone https://github.com/williamfanustc-code/agy-powertools-vscode.git
+cd agy-powertools-vscode
+```
+
+- **Linux / macOS**：`./install.sh`（卸载：`./install.sh --uninstall`）
+- **Windows (PowerShell)**：`.\install.ps1`（卸载：`.\install.ps1 -Mode Uninstall`）
+
+### 开启宿主 IDE 调试端口（必须）
+
+在启动宿主 IDE 时附加 `--remote-debugging-port=0`（推荐动态端口，避免固定端口冲突）：
+- **命令行启动**：`code --remote-debugging-port=0`（或将 `code` 替换为 `cursor` / `qoder-cn-ide` 等）
+- **Linux 桌面启动器**：复制系统 `.desktop` 文件到 `~/.local/share/applications/`，在 `Exec=` 行中加入 `--remote-debugging-port=0`，完全退出 IDE 后重新打开即可。
+
+详细配置、差异说明与上游同步步骤请查看 **[README_VSCODE.md](README_VSCODE.md)**。以下为原版 [WhiteBr1ck/agy-powertools](https://github.com/WhiteBr1ck/agy-powertools) 的完整功能介绍与界面预览：
+
+---
 
 <p align="center">
   <img src="docs/images/hero-workspace.png" alt="Agy Powertools 使用界面" width="100%" />

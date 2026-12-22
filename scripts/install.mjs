@@ -6,7 +6,7 @@ import { isWslEnvironment } from '../lib/wsl.mjs';
 const hasStandardPosixNode=()=>['/usr/local/bin/node','/usr/bin/node','/bin/node'].some(p=>{try{accessSync(p,fsConstants.X_OK);return true;}catch{return false;}});
 const [major,minor]=process.versions.node.split('.').map(Number);
 try{
-  if(major<22||major===22&&minor<13)throw Error('需要 Node.js 22.13 或更高版本');
+  if(major<20||major===20&&minor<18)throw Error('需要 Node.js 20.18 或更高版本');
   const args=process.argv.slice(2),homeIndex=args.indexOf('--home');
   const result=await installPlugin({source:resolve(dirname(fileURLToPath(import.meta.url)),'..'),home:homeIndex>=0?args[homeIndex+1]:undefined});
   if(args.includes('--json'))console.log(JSON.stringify(result));

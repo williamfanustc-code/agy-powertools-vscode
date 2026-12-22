@@ -1170,8 +1170,9 @@ test('dashboard includes safety telemetry only when enabled on the local device 
 test('previous account RPC permits only explicit recovery from a signed-out auth route', async t => {
   const account = { id: 'previous', email: 'previous@example.com' };
   const restored = [];
-  const pending = Promise.withResolvers();
-  const started = Promise.withResolvers();
+  const withResolvers = () => { let resolve, reject; const promise = new Promise((res, rej) => { resolve = res; reject = rej; }); return { promise, resolve, reject }; };
+  const pending = withResolvers();
+  const started = withResolvers();
   t.after(() => pending.resolve({ ok: true }));
   const location = { origin, pathname: '/c/loading' };
   let email = '';

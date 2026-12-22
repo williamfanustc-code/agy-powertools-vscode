@@ -15,6 +15,7 @@ import { startSidecarWebUi } from '../../lib/sidecar-ui.mjs';
 import { createLocalHtmlPreviewStore } from '../../lib/local-html-preview.mjs';
 import { checkForUpdates, createUpdateCheckStore } from '../../lib/updates.mjs';
 import { createCompatibilityRecoveryCoordinator, startUpdate, updateStatus } from '../../lib/update-manager.mjs';
+import { shouldEnableDesktopLifecycle, vscodeUnsupportedActionResponse } from '../../lib/vscode-host.mjs';
 
 export { getAppDataDir, listRecentConversations, resolveConversationId, parseSessionData, exportTranscript };
 
@@ -100,6 +101,7 @@ if (isDirectRun) {
   const initCurrency = settings.get().currency;
   if (initCurrency && initCurrency !== 'USD') void fxStore.refresh({ currency: initCurrency }).catch(() => {});
   const remoteSsh = isRemoteSshEnvironment();
+  const desktopLifecycleEnabled = !remoteSsh && shouldEnableDesktopLifecycle({ env: process.env, platform: process.platform });
   const localHtmlPreview = createLocalHtmlPreviewStore();
   const isLocalHtmlPreviewEnabled = () => {
     const current = settings.get();
@@ -120,7 +122,7 @@ if (isDirectRun) {
   const needsBootProxyRelaunch = runtime =>
     Boolean(runtime?.configured && (runtime.reason === 'not-applied' || (!runtime.managedByPowertools && runtime.reason === 'config-changed')));
   const attemptBootProxy = async (attempt = 0) => {
-    if (remoteSsh || relaunchCoordinator.isScheduled()) return;
+    if (!desktopLifecycleEnabled || relaunchCoordinator.isScheduled()) return;
     const cur = settings.get();
     const runtime = inspectProxyRuntime(cur, process.env);
     if (cur.enabled === false || !needsBootProxyRelaunch(runtime)) return;
@@ -139,7 +141,7 @@ if (isDirectRun) {
     }
   };
   const scheduleHealLaunchers = () => {
-    if (shortcutsHealed) return;
+    if (!desktopLifecycleEnabled || shortcutsHealed) return;
     shortcutsHealed = true;
     const run = () => {
       if (settings.get().enabled === false) return;
@@ -154,7 +156,7 @@ if (isDirectRun) {
     const t = setTimeout(run, 0);
     t.unref?.();
   };
-  if (!remoteSsh) {
+  if (desktopLifecycleEnabled) {
     const bootSettings = settings.get();
     const bootProxy = inspectProxyRuntime(bootSettings, process.env);
     if (bootProxy.reason === 'active') {
@@ -220,7 +222,7 @@ if (isDirectRun) {
       }
     },
     onMissingDebugPort() {
-      if (remoteSsh || everConnectedDebugPort) return;
+      if (!desktopLifecycleEnabled || everConnectedDebugPort) return;
       const current = settings.get();
       if (current.enabled === false) return;
       missingPortPolls++;
@@ -265,6 +267,9 @@ if (isDirectRun) {
     },
     onRelaunch: async () => {
       if (remoteSsh) return { scheduled: false, reason: 'ssh-remote' };
+      if (!desktopLifecycleEnabled) {
+        return { scheduled: false, reason: 'vscode-extension', ...vscodeUnsupportedActionResponse('debugPort.relaunch') };
+      }
       try { resetProxyAutoRelaunchCircuit(paths.data); } catch {}
       const scheduled = scheduleRelaunchWithDebugPort({ dataDir: paths.data, home: paths.home });
       return verifyRelaunchStarted(scheduled, { dataDir: paths.data });

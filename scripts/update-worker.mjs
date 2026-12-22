@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 
 const [major, minor] = String(process.versions.node || '').split('.').map(Number);
-if (!(major > 22 || (major === 22 && minor >= 13))) {
+if (!(major > 20 || (major === 20 && minor >= 18))) {
   process.exit(72);
 }
 
