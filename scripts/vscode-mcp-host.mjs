@@ -10,7 +10,7 @@
  */
 
 import { spawn } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync, unlinkSync, writeSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { installationPaths } from '../lib/lifecycle.mjs';
@@ -24,6 +24,63 @@ const DRY_RUN = process.env.AGY_POWERTOOLS_MCP_DRY_RUN === '1';
 let sidecarChild = null;
 let shuttingDown = false;
 let useContentLength = false;
+let ownedLockPath = null;
+let lockReleaseTimer = null;
+
+const SPAWN_LOCK_TTL_MS = 10000;
+const SPAWN_LOCK_HOLD_MS = 4000;
+
+function isPidAlive(pid) {
+  if (!Number.isInteger(pid) || pid <= 0) return false;
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (err) {
+    return err?.code !== 'ESRCH';
+  }
+}
+
+function releaseSpawnLock() {
+  if (lockReleaseTimer) {
+    clearTimeout(lockReleaseTimer);
+    lockReleaseTimer = null;
+  }
+  if (!ownedLockPath) return;
+  const target = ownedLockPath;
+  ownedLockPath = null;
+  try {
+    const raw = JSON.parse(readFileSync(target, 'utf8'));
+    if (raw?.pid === process.pid) unlinkSync(target);
+  } catch {}
+}
+
+function tryAcquireSpawnLock(runtimeDir) {
+  mkdirSync(runtimeDir, { recursive: true });
+  const lockPath = join(runtimeDir, 'vscode-host-spawn.lock');
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const fd = openSync(lockPath, 'wx', 0o600);
+      try {
+        writeSync(fd, JSON.stringify({ pid: process.pid, ts: Date.now() }));
+      } finally {
+        closeSync(fd);
+      }
+      ownedLockPath = lockPath;
+      return true;
+    } catch (err) {
+      if (err?.code !== 'EEXIST') return false;
+      try {
+        const info = JSON.parse(readFileSync(lockPath, 'utf8'));
+        const age = Date.now() - Number(info?.ts || 0);
+        if (age >= 0 && age < SPAWN_LOCK_TTL_MS && isPidAlive(Number(info?.pid))) {
+          return false;
+        }
+      } catch {}
+      try { unlinkSync(lockPath); } catch { return false; }
+    }
+  }
+  return false;
+}
 
 function writeMessage(msg) {
   const json = JSON.stringify(msg);
@@ -68,38 +125,61 @@ function handleRequest(msg) {
 
 function ensureSidecarRunning() {
   if (DRY_RUN || shuttingDown || sidecarChild) return;
+  let runtimeDir = '';
   try {
     const paths = installationPaths();
-    const runtimeDir = join(paths.data, 'runtime');
+    runtimeDir = join(paths.data, 'runtime');
     pruneStaleRuntimeRecords(runtimeDir);
-    const active = runtimeRecords(runtimeDir);
-    if (active.length > 0) return;
+    if (runtimeRecords(runtimeDir).length > 0) return;
   } catch {}
   if (!existsSync(SIDECAR_JSON)) return;
+  if (runtimeDir) {
+    if (!tryAcquireSpawnLock(runtimeDir)) return;
+    try {
+      pruneStaleRuntimeRecords(runtimeDir);
+      if (runtimeRecords(runtimeDir).length > 0) {
+        releaseSpawnLock();
+        return;
+      }
+    } catch {}
+  }
   let cfg;
   try {
     cfg = JSON.parse(readFileSync(SIDECAR_JSON, 'utf8'));
   } catch {
+    releaseSpawnLock();
     return;
   }
   const cmd = cfg.command && cfg.command !== 'node' ? cfg.command : process.execPath;
   const rawArgs = Array.isArray(cfg.args) ? cfg.args : ['main.mjs'];
   const args = rawArgs.map(a => (a === 'main.mjs' ? join(SIDECAR_DIR, 'main.mjs') : a));
   const env = { ...process.env, ...(cfg.env || {}) };
-  const child = spawn(cmd, args, {
-    cwd: SIDECAR_DIR,
-    env,
-    stdio: ['ignore', 'ignore', 'ignore']
-  });
+  let child;
+  try {
+    child = spawn(cmd, args, {
+      cwd: SIDECAR_DIR,
+      env,
+      stdio: ['ignore', 'ignore', 'ignore']
+    });
+  } catch {
+    releaseSpawnLock();
+    return;
+  }
   sidecarChild = child;
+  if (ownedLockPath) {
+    lockReleaseTimer = setTimeout(releaseSpawnLock, SPAWN_LOCK_HOLD_MS);
+    lockReleaseTimer.unref?.();
+  }
   child.on('exit', () => {
     if (sidecarChild === child) sidecarChild = null;
+    releaseSpawnLock();
   });
 }
 
 function shutdown() {
   if (shuttingDown) return;
   shuttingDown = true;
+  releaseSpawnLock();
   if (sidecarChild && !sidecarChild.killed) {
     try { sidecarChild.kill('SIGTERM'); } catch {}
   }
