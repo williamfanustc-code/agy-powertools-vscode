@@ -164,3 +164,5 @@ node --experimental-websocket --test tests/vscode-host.test.mjs tests/native-sco
 
 - 核心功能与原生 UI 增强全部源自 **[WhiteBr1ck/agy-powertools](https://github.com/WhiteBr1ck/agy-powertools)**，感谢原作者的出色工作。
 - 本仓库延续原项目采用 **[MIT License](LICENSE)** 开源。
+
+<p>上游原版多语言说明：<strong>简体中文</strong> | <a href="docs/README_ZH_TW.md">繁體中文</a> | <a href="README_EN.md">English</a> | <a href="docs/README_FR.md">Français</a> | <a href="docs/README_JA.md">日本語</a> | <a href="docs/README_KO.md">한국어</a> | <a href="docs/README_DE.md">Deutsch</a> | <a href="docs/README_ES.md">Español</a> | <a href="docs/README_RU.md">Русский</a> | <a href="docs/README_VI.md">Tiếng Việt</a> | <a href="docs/README_PT_BR.md">Português (BR)</a> | <a href="docs/README_TR.md">Türkçe</a> | <a href="docs/README_TH.md">ไทย</a></p>

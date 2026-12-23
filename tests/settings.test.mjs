@@ -78,7 +78,7 @@ test('settings persist, merge safely, and reject unknown options without changin
     assert.equal(store.get().customFont, '');
     store.set({ compact: false, timing: false });
     assert.equal(createSettingsStore(directory).get().compact, false);
-    assert.equal(store.get().userBubbleTint, true);
+    assert.equal(store.get().userBubbleTint, false);
     assert.equal(store.get().userBubblePreset, 'accent');
     assert.equal(store.get().userBubbleColor, '#2F75C3');
     assert.equal(store.get().userBubbleStrength, 20);
@@ -104,16 +104,16 @@ test('settings persist, merge safely, and reject unknown options without changin
     store.set({ titlebarQuickPanel: true });
     assert.equal(store.get().titlebarQuickPanel, true);
     store.set({ titlebarQuickPanel: false });
-    assert.equal(store.get().composerQuotaHalo, true);
+    assert.equal(store.get().composerQuotaHalo, false);
     assert.equal(store.get().composerQuotaHaloWindow, 'auto');
     assert.equal(store.get().composerQuotaHaloTone, 'semantic');
     assert.equal(store.get().composerIndicatorTone, 'semantic');
     assert.equal(store.get().composerIndicatorCompact, false);
-    assert.equal(store.get().composerQuota, true);
+    assert.equal(store.get().composerQuota, false);
     assert.equal(store.get().composerQuotaWindow, 'auto');
     assert.deepEqual([...COMPOSER_INDICATOR_TONES], ['semantic', 'muted']);
     assert.deepEqual([...COMPOSER_HALO_TONES], ['semantic', 'monochrome']);
-    assert.equal(store.get().composerWorkingBeam, true);
+    assert.equal(store.get().composerWorkingBeam, false);
     assert.equal(store.get().composerWorkingBeamPalette, 'gemini');
     assert.equal(store.get().composerWorkingBeamSpeed, 100);
     assert.equal(store.get().composerWorkingBeamThickness, 100);
@@ -725,7 +725,7 @@ test('Beta AI settings default off, validate provider::model refs, and keep outb
   assert.deepEqual([...THINKING_DISPLAY_MODES], ['replace', 'bilingual']);
   assert.deepEqual([...THINKING_TRIGGER_MODES], ['auto', 'manual']);
 
-  assert.equal(DEFAULT_SETTINGS.betaThinkingTranslate, true);
+  assert.equal(DEFAULT_SETTINGS.betaThinkingTranslate, false);
   assert.equal(DEFAULT_SETTINGS.betaActivityTranslate, false);
   assert.equal(DEFAULT_SETTINGS.betaThinkingEngine, 'free');
   assert.equal(DEFAULT_SETTINGS.betaTranslateTargetLang, '');
@@ -737,7 +737,7 @@ test('Beta AI settings default off, validate provider::model refs, and keep outb
   assert.equal(resolveTranslateTargetLang({ language: 'zh-CN', betaTranslateTargetLang: 'ja' }), 'ja');
   assert.equal(resolveTranslateTargetLang({ language: 'en', betaTranslateTargetLang: 'invalid' }), 'en');
   assert.equal(resolveTranslateTargetLang({}), DEFAULT_SETTINGS.language);
-  assert.equal(DEFAULT_SETTINGS.betaComposerPredict, true);
+  assert.equal(DEFAULT_SETTINGS.betaComposerPredict, false);
   assert.equal(DEFAULT_SETTINGS.betaAiModel, '');
   assert.equal(DEFAULT_SETTINGS.betaAiTranslateModel, '');
   assert.equal(DEFAULT_SETTINGS.betaAiPredictModel, '');
@@ -889,12 +889,12 @@ test('Issue #135 pasteCollapse settings default safely, clamp finite thresholds 
   const dir = mkdtempSync(join(tmpdir(), 'agy-paste-collapse-'));
   try {
     const store = createSettingsStore(dir);
-    assert.equal(DEFAULT_SETTINGS.pasteCollapse, true);
+    assert.equal(DEFAULT_SETTINGS.pasteCollapse, false);
     assert.equal(DEFAULT_SETTINGS.pasteCollapseThreshold, 2000);
     assert.equal(NON_PORTABLE_SETTING_KEYS.has('pasteCollapse'), false);
     assert.equal(NON_PORTABLE_SETTING_KEYS.has('pasteCollapseThreshold'), false);
 
-    assert.equal(store.get().pasteCollapse, true);
+    assert.equal(store.get().pasteCollapse, false);
     assert.equal(store.get().pasteCollapseThreshold, 2000);
 
     // Clamping & rounding for finite numeric thresholds
@@ -1588,7 +1588,7 @@ test('customCssTheme defaults to default, validates safe theme IDs, migrates leg
 });
 
 test('PR #196 hardened prompt enhancer settings default safely, clamp instructions to 1000 chars, and keep all 6 keys non-portable', () => {
-  assert.equal(DEFAULT_SETTINGS.betaPromptEnhance, true);
+  assert.equal(DEFAULT_SETTINGS.betaPromptEnhance, false);
   assert.equal(DEFAULT_SETTINGS.betaPromptEnhanceContext, true);
   assert.equal(DEFAULT_SETTINGS.betaPromptEnhanceHistory, false);
   assert.equal(DEFAULT_SETTINGS.betaPromptEnhanceGlobalRules, false);

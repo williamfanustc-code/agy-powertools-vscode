@@ -1224,7 +1224,8 @@ test('Windows update launches static cmd via Explorer with Node fallback and wai
 test('runUpdateWorkerCli enforces Node >= 22.13, detaches hidden supervisor on Windows, and recovers crashed workers', async t => {
   assert.equal(isSupportedUpdateNodeVersion('v18.20.4'), false);
   assert.equal(isSupportedUpdateNodeVersion('20.12.2'), false);
-  assert.equal(isSupportedUpdateNodeVersion('22.12.0'), false);
+  assert.equal(isSupportedUpdateNodeVersion('20.17.0'), false);
+  assert.equal(isSupportedUpdateNodeVersion('v20.18.0'), true);
   assert.equal(isSupportedUpdateNodeVersion('v22.13.0'), true);
   assert.equal(isSupportedUpdateNodeVersion('24.1.0'), true);
 
