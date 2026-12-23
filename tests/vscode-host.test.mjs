@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, normalize } from 'node:path';
 import { tmpdir } from 'node:os';
 import {
   VSCODE_IDE_DIRS,
@@ -41,15 +41,15 @@ test('discoverCdpSources orders explicit overrides > desktop > existing VS Code 
     });
 
     assert.equal(sources[0].kind, 'port-file');
-    assert.equal(sources[0].path, desktopFile);
+    assert.equal(normalize(sources[0].path), normalize(desktopFile));
     assert.equal(sources[0].hostKind, 'desktop');
 
     assert.equal(sources[1].kind, 'port-file');
-    assert.equal(sources[1].path, qoderFile);
+    assert.equal(normalize(sources[1].path), normalize(qoderFile));
     assert.equal(sources[1].hostKind, 'vscode');
 
     assert.equal(sources[2].kind, 'port-file');
-    assert.equal(sources[2].path, codeFile);
+    assert.equal(normalize(sources[2].path), normalize(codeFile));
     assert.equal(sources[2].hostKind, 'vscode');
 
     // Non-existent IDEs (Cursor, Windsurf, etc.) are omitted
@@ -256,7 +256,10 @@ test('native-host skips dead desktop port file and attaches to live VS Code exte
     });
 
     try {
-      await new Promise(r => setTimeout(r, 150));
+      const deadline = Date.now() + 3000;
+      while (Date.now() < deadline && (!bindingHandler || !evalExpressions.some(e => e.includes('__agyPowertools')))) {
+        await new Promise(r => setTimeout(r, 50));
+      }
       assert.deepEqual(attachedEndpoints, ['ws://127.0.0.1:19222/devtools/page/hub-1']);
       assert.equal(addScriptFailed, true, 'should tolerate Page.addScriptToEvaluateOnNewDocument failure on iframe');
       assert.ok(evalExpressions.some(e => e.includes('__agyPowertools')), 'should still evaluate native source');
@@ -401,7 +404,7 @@ test('discoverCdpSources isolates explicit portFile/AGY_CDP_PORT and respects AG
       desktopPortFile: desktopFile
     });
     assert.equal(explicitOnly.length, 1);
-    assert.equal(explicitOnly[0].path, join(root, 'missing-port'));
+    assert.equal(normalize(explicitOnly[0].path), normalize(join(root, 'missing-port')));
 
     // AGY_HOST_MODE=desktop must exclude VS Code IDEs
     const desktopOnly = discoverCdpSources({
@@ -466,7 +469,10 @@ test('vscode-mcp-host responds to MCP initialize and returns 0 tools on tools/li
   sendMsg({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'test', version: '1.0' } } });
   sendMsg({ jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} });
 
-  await new Promise(r => setTimeout(r, 200));
+  const deadline = Date.now() + 5000;
+  while (Date.now() < deadline && stdout.trim().split(/\r?\n/).filter(Boolean).length < 2) {
+    await new Promise(r => setTimeout(r, 50));
+  }
   child.stdin.end();
   await new Promise(r => child.on('exit', r));
 
