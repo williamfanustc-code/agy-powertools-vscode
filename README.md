@@ -4,7 +4,7 @@
   <p><strong>让 <a href="https://github.com/WhiteBr1ck/agy-powertools">Agy Powertools</a> 零侵入运行在 VS Code / Qoder / Cursor / Windsurf / VSCodium 的 <code>google.google-antigravity</code> 扩展中</strong></p>
   <!-- plugin-badges:start -->
   <p>
-    <a href="https://github.com/WhiteBr1ck/agy-powertools/releases"><img src="https://img.shields.io/badge/Upstream-v2.20.16-2563eb" height="20" alt="Upstream v2.20.16" /></a>
+    <a href="https://github.com/WhiteBr1ck/agy-powertools/releases"><img src="https://img.shields.io/badge/Upstream-v2.20.19-2563eb" height="20" alt="Upstream v2.20.19" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a" height="20" alt="MIT License" /></a>
     <img src="https://img.shields.io/badge/IDE-VS%20Code%20%7C%20Qoder%20%7C%20Cursor%20%7C%20Windsurf-0f172a" height="20" alt="Supported IDEs" />
     <img src="https://img.shields.io/badge/Node.js-%3E%3D20.18-339933" height="20" alt="Node.js >= 20.18" />
@@ -24,7 +24,7 @@
 
 ## 项目简介
 
-本仓库基于上游项目 **[WhiteBr1ck/agy-powertools](https://github.com/WhiteBr1ck/agy-powertools)**（当前已同步至 **`v2.20.16`**）维护，专门解决原版插件在 **VS Code 系 IDE 扩展宿主**（QoderCN / Qoder / VS Code / Cursor / Windsurf / VSCodium 的官方 `google.google-antigravity` 扩展）中无法自动启动、无法发现调试端口及 OOPIF iframe 注入受限的问题。
+本仓库基于上游项目 **[WhiteBr1ck/agy-powertools](https://github.com/WhiteBr1ck/agy-powertools)**（当前已同步至 **`v2.20.19`**）维护，专门解决原版插件在 **VS Code 系 IDE 扩展宿主**（QoderCN / Qoder / VS Code / Cursor / Windsurf / VSCodium 的官方 `google.google-antigravity` 扩展）中无法自动启动、无法发现调试端口及 OOPIF iframe 注入受限的问题。
 
 > **说明**：如果你使用的是 **Antigravity 独立桌面客户端**，建议直接安装原版 [WhiteBr1ck/agy-powertools](https://github.com/WhiteBr1ck/agy-powertools)。
 
