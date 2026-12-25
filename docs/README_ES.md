@@ -318,6 +318,33 @@ Las extensiones siguientes son mantenidas y publicadas de forma independiente po
 
 ## Registro de cambios
 
+### v2.20.22
+
+**Correcciones**
+- **fonts** Se corrige el bloqueo de la aplicación al abrir la lista de fuentes cuando hay muchas fuentes instaladas (#838, PR #848)
+- **remote-control** Se corrigen las conversaciones de otros dispositivos que se quedaban cargando y los mensajes antiguos que a menudo no se cargaban (#845, PR #849)
+
+### v2.20.21
+
+**Correcciones**
+- **accounts** Se corrige que el cambio automático de cuenta no se activara cuando la cuota estaba agotada pero aún se mostraba un pequeño resto. Ahora se encuentran cuentas candidatas para Orchestrator (Neon / Carbon) y modelos de proveedores personalizados, y se omiten las cuentas sin el modelo actual (#833)
+- **auto-allow** Se corrige que la autorización automática de permisos no funcionara cuando Antigravity usa su propia interfaz en un idioma distinto del inglés (#840)
+- **providers** Se corrige el rechazo de las solicitudes a CommandCode por falta del identificador de sesión (#839)
+- **updates** Las actualizaciones automáticas se aplazan mientras haya subagentes externos en ejecución, para no interrumpir su trabajo (PR #844)
+- **install** Se corrigen los fallos de instalación y actualización cuando `.gemini` está en una unidad exFAT (#843)
+- **git** Se corrige que las ramas con el mismo nombre que una etiqueta aparecieran mal en la lista del cuadro de entrada y no se pudiera cambiar a ellas (PR #834)
+
+### v2.20.20
+
+**Correcciones**
+- **prompt-enhance** La mejora de prompts ya no elimina las referencias `@archivo` ni los comandos de barra. Las preguntas siguen siendo preguntas y no se convierten en peticiones de cambiar código
+- **overview** Se corrige la desaparición del panel de resumen al mover la ventana entre pantallas con distinta escala (PR #832)
+- **proxy** Se corrige que los proxies con solo contraseña la perdieran y no conectaran tras reiniciar desde la aplicación (PR #827)
+- **subagents** Se corrige que se reactivara la conversación original cuando otra había asumido la espera de un subagente externo (#828)
+
+<details>
+<summary>v2.20.19 / v2.20.0</summary>
+
 ### v2.20.19
 
 **Correcciones**
@@ -334,9 +361,6 @@ Las extensiones siguientes son mantenidas y publicadas de forma independiente po
 
 **Correcciones**
 - **overview** Se mantiene estable el rango semanal activo al actualizar la cuota para evitar que la vista general parpadee entre el uso de hoy y el de toda la semana
-
-<details>
-<summary>v2.20.16 / v2.20.0</summary>
 
 ### v2.20.16
 

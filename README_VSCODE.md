@@ -1,6 +1,6 @@
 # Agy Powertools — VS Code 扩展适配版使用说明
 
-本仓库基于 [WhiteBr1ck/agy-powertools](https://github.com/WhiteBr1ck/agy-powertools)（当前已同步至 **`v2.20.19`**）维护，专门适配运行在 VS Code 系 IDE（QoderCN / Qoder / VS Code / Cursor / Windsurf / VSCodium）中的官方 `google.google-antigravity` 扩展。
+本仓库基于 [WhiteBr1ck/agy-powertools](https://github.com/WhiteBr1ck/agy-powertools)（当前已同步至 **`v2.20.22`**）维护，专门适配运行在 VS Code 系 IDE（QoderCN / Qoder / VS Code / Cursor / Windsurf / VSCodium）中的官方 `google.google-antigravity` 扩展。
 
 ## 核心特性
 

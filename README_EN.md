@@ -318,6 +318,33 @@ The extensions below are maintained and published independently by community aut
 
 ## Changelog
 
+### v2.20.22
+
+**Bug Fixes**
+- **fonts** Fix the app freezing when the font list opens on computers with many installed fonts (#838, PR #848)
+- **remote-control** Fix conversations on other devices staying on the loading screen and older messages often failing to load (#845, PR #849)
+
+### v2.20.21
+
+**Bug Fixes**
+- **accounts** Fix auto-switch not triggering when the quota is used up but a small remainder is still shown. Candidate accounts are now found for Orchestrator (Neon / Carbon) and custom provider models, and accounts without the current model are skipped (#833)
+- **auto-allow** Fix auto-allow for permission prompts not working when Antigravity uses its own non-English interface (#840)
+- **providers** Fix CommandCode requests being rejected because the session ID was missing (#839)
+- **updates** Postpone automatic updates while external subagents are running, so their work is no longer interrupted (PR #844)
+- **install** Fix installs and updates failing when `.gemini` is on an exFAT drive (#843)
+- **git** Fix branches that share a name with a tag being listed incorrectly in the composer and failing to switch (PR #834)
+
+### v2.20.20
+
+**Bug Fixes**
+- **prompt-enhance** Fix prompt enhancement dropping `@file` references and slash commands. Questions now stay questions instead of turning into requests to change code
+- **overview** Fix the Overview panel disappearing after the window moves between displays with different scaling (PR #832)
+- **proxy** Fix password-only proxies losing their password and failing to connect after an in-app restart (PR #827)
+- **subagents** Fix the original conversation being woken when another conversation had taken over waiting on an external subagent (#828)
+
+<details>
+<summary>v2.20.19 / v2.20.0</summary>
+
 ### v2.20.19
 
 **Bug Fixes**
@@ -334,9 +361,6 @@ The extensions below are maintained and published independently by community aut
 
 **Bug Fixes**
 - **overview** Keep the active weekly cycle window steady during quota refreshes so the Overview page no longer flickers between today's usage and the full weekly range
-
-<details>
-<summary>v2.20.16 / v2.20.0</summary>
 
 ### v2.20.16
 
