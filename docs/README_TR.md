@@ -318,6 +318,34 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 
 ## Sürüm Notları
 
+### v2.20.25
+
+**Hata Düzeltmeleri**
+- **subagents** Tamamlanan alt ajanların, başlattıkları bir program hâlâ çalıştığı için beklemeye devam etmesi veya zaman aşımına uğrayıp sonucu kaybetmesi düzeltildi
+- **sidebar** Antigravity 2.43 ve sonrasında kenar çubuğunda proje başına gösterilen sohbet sayısını değiştirmenin etkisiz kalması düzeltildi (PR #880)
+
+### v2.20.24
+
+**Hata Düzeltmeleri**
+- **quota** Yeni döngü başladıktan veya kota döngü ortasında geri yüklendikten sonra tahminlerin hâlâ aşırı yüksek çıkabilmesi düzeltildi (#885)
+- **updates** Bazı Node.js sürümlerinde güncellemelerin proxy üzerinden indirilememesi düzeltildi. Bu sürüme güncelleme yine başarısız olursa proxy’yi geçici olarak kapatıp yeniden deneyin veya elle kurun (#886)
+- **proxy** IP adresi olarak girilen HTTPS adreslerine proxy üzerinden bağlanılamaması düzeltildi (#874, PR #876)
+- **subagents** Codex alt ajanlarının bir çalıştırmanın toplam kullanımını bağlam kullanımı gibi gösterip yanlışlıkla %100 yazması düzeltildi (#871)
+
+### v2.20.23
+
+**Hata Düzeltmeleri**
+- **quota** Noel sıfırlaması gibi kota döngü ortasında geri yüklendikten sonra tahminlerin aşırı yüksek çıkması veya `-` görünmesi düzeltildi (#862, #865)
+- **quota** Kota birkaç dakika geç düşüldüğünde bunun başka bir cihazın kullanımı sayılması ve tahminin yükselmesi düzeltildi (#857)
+- **compatibility** Yavaş bilgisayarlarda başlangıçtan sonra eklentinin görünmemesi ve yanlış uyumsuzluk bildirmesi düzeltildi (#858)
+- **fonts** Yazı tipi listesinin kaydırma çubuğu sürüklenirken oluşabilen donma düzeltildi (#838)
+- **remote-control** Diğer cihazlardaki sohbetlerde eski mesajlar yüklenirken yaşanan takılmalar azaltıldı (#845)
+- **progress** Sonraki yanıtlar bittikten sonra eski ve tamamlanmamış görev listesinin görünmeye devam etmesi düzeltildi (#864)
+- **sync** Eşitleme klasörünün trafiği azaltıldı; büyük geçmişler daha seyrek eşitlenir (#850)
+
+<details>
+<summary>v2.20.22 / v2.20.0</summary>
+
 ### v2.20.22
 
 **Hata Düzeltmeleri**
@@ -341,9 +369,6 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 - **overview** Pencere farklı ölçekli ekranlar arasında taşındığında Genel Bakış panelinin kaybolması düzeltildi (PR #832)
 - **proxy** Yalnızca parola içeren proxylerin uygulama içi yeniden başlatmadan sonra parolayı kaybedip bağlanamaması düzeltildi (PR #827)
 - **subagents** Harici alt ajanı beklemeyi başka bir konuşma devraldığında yine de ilk konuşmanın uyandırılması düzeltildi (#828)
-
-<details>
-<summary>v2.20.19 / v2.20.0</summary>
 
 ### v2.20.19
 
