@@ -318,11 +318,34 @@ Las extensiones siguientes son mantenidas y publicadas de forma independiente po
 
 ## Registro de cambios
 
+### v2.20.27
+
+**Correcciones**
+- **update** Se corrigen las actualizaciones en la aplicación que en Windows fallaban y volvían a la versión anterior cuando otro programa usa la carpeta del plugin. Si la actualización a esta versión también falla, instálala manualmente una vez (#910)
+- **accounts** Se corrige que la cuenta a veces no cambiara automáticamente cuando el mensaje de cuota agotada no está en inglés
+- **subagents** Se corrige la longitud de contexto demasiado pequeña de Kimi K3, GLM-5.4, MiniMax M4 y Qwen4, que también podía compactar la conversación demasiado pronto (#912)
+- **subagents** Se corrige que no se cargaran los modelos de subagentes de un plugin complementario cuando este tarda en iniciarse (#909)
+
+### v2.20.26
+
+**Novedades**
+- **plugins** Se añade Token Stats, que muestra el desglose del uso de tokens, a la lista de plugins complementarios (PR #895)
+
+**Correcciones**
+- **overview** Se corrige un área invisible pero pulsable que quedaba a la derecha al contraer el resumen fijado con el atajo o el botón (PR #889)
+- **overview** Se corrige el cambio continuo de posición de las tarjetas al usar un plugin complementario que también añade tarjetas al resumen (PR #887)
+- **quota** Se corrige que la estimación de la cuota semanal pudiera quedarse en `-` tras usar la cuota en otro dispositivo (#896)
+- **wsl** Se corrige que el contexto y la velocidad desaparecieran repetidamente en la ventana de Windows cuando otro equipo se conecta a WSL por SSH, o al ejecutar la versión de Linux de Antigravity en WSL (#897)
+- **files** Se indica el motivo cuando no se puede previsualizar un archivo de Office fuera de la carpeta del proyecto actual (#829)
+
 ### v2.20.25
 
 **Correcciones**
 - **subagents** Se corrige que los subagentes ya terminados siguieran esperando, o agotaran el tiempo y perdieran el resultado, porque un programa que habían iniciado seguía en marcha
 - **sidebar** Se corrige que cambiar el número de conversaciones por proyecto en la barra lateral no tuviera efecto en Antigravity 2.43 y posteriores (PR #880)
+
+<details>
+<summary>v2.20.24 / v2.20.0</summary>
 
 ### v2.20.24
 
@@ -342,9 +365,6 @@ Las extensiones siguientes son mantenidas y publicadas de forma independiente po
 - **remote-control** Se reducen los bloqueos al cargar mensajes antiguos en conversaciones de otros dispositivos (#845)
 - **progress** Se corrige que una lista de tareas antigua sin terminar siguiera visible tras acabar los turnos posteriores (#864)
 - **sync** Se reduce el tráfico de la carpeta de sincronización; los historiales grandes se sincronizan con menos frecuencia (#850)
-
-<details>
-<summary>v2.20.22 / v2.20.0</summary>
 
 ### v2.20.22
 

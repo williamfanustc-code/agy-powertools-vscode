@@ -168,9 +168,28 @@ test('a remote gap cannot yield an estimate below observed usage at the consumed
   const recent = [10_000, 20_000, 30_000].map(offset => request(BASE + MINUTE + offset));
   const estimate = observe(0.75, [...prefix, ...recent], BASE + 2 * MINUTE);
   assert.equal(sample().hasRemoteGap, true);
-  assert.equal(estimate.observedRequests, 3);
-  assert.equal(estimate.estimateTokens, null);
-  assert.equal(estimate.estimateUsd, null);
+  assert.equal(estimate.observedRequests, 6);
+  assert.equal(estimate.confidence, 'low');
+  assert.ok(Math.abs(estimate.estimateUsd - estimate.observedCostUsd / 0.25) < 1e-6);
+  const usedTokens = [...prefix, ...recent].reduce((sum, r) => sum + r.inputTokens + (r.cacheReadTokens || 0) + (r.outputTokens || 0), 0);
+  assert.ok(Math.abs(estimate.estimateTokens - usedTokens / 0.25) < 1e-3);
+});
+
+test('Issue #896: one drop from another device does not blank the weekly estimate when later usage costs more quota', t => {
+  const { observe, sample } = fixture(t);
+  const requests = [];
+  let fraction = 1, estimate, blank = 0;
+  for (let i = 0; i < 60; i++) {
+    const now = BASE + i * 20 * MINUTE;
+    requests.push(request(now - 10_000));
+    fraction -= i < 25 ? 0.004 : 0.009;
+    estimate = observe(fraction, requests, now);
+    if (i === 15) { fraction -= 0.02; observe(fraction, requests, now + 15 * MINUTE); }
+    if (i > 20 && (estimate.estimateUsd == null || estimate.estimateTokens == null)) blank++;
+  }
+  assert.equal(sample().hasRemoteGap, true);
+  assert.equal(blank, 0);
+  assert.ok(estimate.estimateUsd >= estimate.observedCostUsd / (1 - fraction) - 1e-6);
 });
 
 test('a gap after an uncheckpointed rise can still recover delayed peer usage', t => {

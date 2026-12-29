@@ -318,11 +318,34 @@ The extensions below are maintained and published independently by community aut
 
 ## Changelog
 
+### v2.20.27
+
+**Bug Fixes**
+- **update** Fix in-app updates on Windows failing and returning to the old version when another program is using the plugin folder. If updating to this version still fails, install it manually once (#910)
+- **accounts** Fix accounts sometimes not switching automatically when the message about used up quota is not in English
+- **subagents** Fix the context length of Kimi K3, GLM-5.4, MiniMax M4 and Qwen4 shown too small, which could also compact the conversation too early (#912)
+- **subagents** Fix subagent models from a companion plugin not loading when the plugin starts slowly (#909)
+
+### v2.20.26
+
+**Features**
+- **plugins** Add Token Stats, which shows a breakdown of token usage, to the companion plugin list (PR #895)
+
+**Bug Fixes**
+- **overview** Fix an invisible but clickable area left on the right after collapsing a pinned Overview panel with the shortcut or button (PR #889)
+- **overview** Fix cards repeatedly changing position when used with a companion plugin that also adds cards to Overview (PR #887)
+- **quota** Fix the weekly quota estimate staying at `-` in some cases after quota was used on another device (#896)
+- **wsl** Fix context and speed repeatedly disappearing in the Windows window when another computer connects to WSL over SSH, or when the Linux version of Antigravity runs in WSL (#897)
+- **files** Explain why an Office file outside the current project folder cannot be previewed (#829)
+
 ### v2.20.25
 
 **Bug Fixes**
 - **subagents** Fix finished subagents still waiting, or timing out and losing the result, because a program they started was still running
 - **sidebar** Fix changes to the number of conversations shown per project in the sidebar having no effect on Antigravity 2.43 and later (PR #880)
+
+<details>
+<summary>v2.20.24 / v2.20.0</summary>
 
 ### v2.20.24
 
@@ -342,9 +365,6 @@ The extensions below are maintained and published independently by community aut
 - **remote-control** Reduce loading stalls when reading older messages in conversations on other devices (#845)
 - **progress** Fix an old unfinished task list staying in Task Progress after later turns have ended (#864)
 - **sync** Reduce traffic to the sync folder; large histories now sync less often (#850)
-
-<details>
-<summary>v2.20.22 / v2.20.0</summary>
 
 ### v2.20.22
 
